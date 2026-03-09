@@ -1,0 +1,36 @@
+<div class="flex min-h-screen">
+
+  <!-- Sidebar -->
+  <div class="w-64 bg-black text-white p-6">
+
+    <h2 class="text-xl font-bold mb-6">Seller Panel</h2>
+
+    <ul class="space-y-4">
+      <li>
+        <a routerLink="/seller-dashboard" class="hover:text-yellow-400">
+          Dashboard
+        </a>
+      </li>
+
+      <li>
+        <a routerLink="/seller/add-product" class="hover:text-yellow-400">
+          Add Product
+        </a>
+      </li>
+
+      <li>
+        <a routerLink="/seller/products" class="hover:text-yellow-400">
+          Manage Products
+        </a>
+      </li>
+
+    </ul>
+
+  </div>
+
+  <!-- Main Content -->
+  <div class="flex-1 p-6 bg-gray-50">
+    <router-outlet></router-outlet>
+  </div>
+
+</div>

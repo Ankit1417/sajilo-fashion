@@ -1,0 +1,77 @@
+<div class="max-w-2xl mx-auto p-6">
+
+  <h2 class="text-2xl font-bold mb-6">
+    Become a Seller
+  </h2>
+
+  <!-- Step 1 -->
+  <div *ngIf="step === 1">
+
+    <label class="block mb-2">Shop Name</label>
+    <input [(ngModel)]="application.shopName"
+      class="w-full border p-2 rounded mb-4">
+
+    <label class="block mb-2">Owner Name</label>
+    <input [(ngModel)]="application.ownerName"
+      class="w-full border p-2 rounded mb-4">
+
+    <button (click)="nextStep()"
+      class="bg-black text-white px-4 py-2 rounded">
+      Next
+    </button>
+
+  </div>
+
+  <!-- Step 2 -->
+  <div *ngIf="step === 2">
+
+    <label class="block mb-2">Phone</label>
+    <input [(ngModel)]="application.phone"
+      class="w-full border p-2 rounded mb-4">
+
+    <label class="block mb-2">Address</label>
+    <input [(ngModel)]="application.address"
+      class="w-full border p-2 rounded mb-4">
+
+    <div class="flex gap-4">
+      <button (click)="prevStep()"
+        class="border px-4 py-2 rounded">
+        Back
+      </button>
+
+      <button (click)="nextStep()"
+        class="bg-black text-white px-4 py-2 rounded">
+        Next
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Step 3 -->
+  <div *ngIf="step === 3">
+
+    <label class="block mb-2">Identity Number</label>
+    <input [(ngModel)]="application.identityNumber"
+      class="w-full border p-2 rounded mb-4">
+
+    <label class="block mb-2">Shop Description</label>
+    <textarea [(ngModel)]="application.description"
+      class="w-full border p-2 rounded mb-4"></textarea>
+
+    <div class="flex gap-4">
+
+      <button (click)="prevStep()"
+        class="border px-4 py-2 rounded">
+        Back
+      </button>
+
+      <button (click)="submitApplication()"
+        class="bg-yellow-500 text-black px-4 py-2 rounded">
+        Submit Application
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

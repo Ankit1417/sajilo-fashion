@@ -1,0 +1,72 @@
+<nav class="w-full bg-black text-white px-10 py-4 flex items-center justify-between">
+
+    <!-- Logo -->
+    <a routerLink="/" class="text-2xl font-bold text-yellow-500 cursor-pointer hover:text-yellow-400 transition">
+        Sajilo Fashion
+    </a>
+
+    <!-- Navigation Links -->
+    <ul class="hidden md:flex gap-8 text-sm font-medium">
+        <li *ngFor="let item of navItems" [routerLink]="item.link"
+            class="cursor-pointer hover:text-yellow-400 transition">
+            {{ item.name }}
+        </li>
+    </ul>
+
+    <!-- Right Section -->
+    <div class="flex items-center gap-4">
+
+        <!-- Search -->
+        <input type="text" placeholder="Search fashion..."
+            class="hidden md:block px-3 py-2 rounded-md text-black outline-none" />
+
+        <!-- Become Seller -->
+        <button (click)="goToSellerPage()" class="bg-yellow-500 text-black px-4 py-2 rounded-md">
+            Become Seller
+        </button>
+
+        <button *ngIf="userRole === 'seller'"
+            class="bg-yellow-500 text-black px-4 py-2 rounded-md font-medium hover:bg-yellow-400 transition">
+            Seller Dashboard
+        </button>
+
+        <!-- Login -->
+        <!-- Guest -->
+        <button *ngIf="userRole === 'guest'" routerLink="/login" class="border border-white px-4 py-2 rounded-md">
+            Login
+        </button>
+
+        <!-- Logged User -->
+        <div *ngIf="userRole !== 'guest'" class="relative">
+
+            <div (click)="toggleProfileMenu()"
+                class="w-9 h-9 bg-yellow-500 text-black flex items-center justify-center rounded-full cursor-pointer">
+
+                {{userName.charAt(0)}}
+
+            </div>
+
+            <div *ngIf="showProfileMenu" class="absolute right-0 mt-2 w-48 bg-white text-black rounded shadow">
+
+                <a class="block px-4 py-2 hover:bg-gray-100 cursor-pointer">Orders</a>
+                <a class="block px-4 py-2 hover:bg-gray-100 cursor-pointer">Wishlist</a>
+                <a class="block px-4 py-2 hover:bg-gray-100 cursor-pointer">Notifications</a>
+
+                <hr>
+
+                <button (click)="logout()" class="block w-full text-left px-4 py-2 hover:bg-gray-100">
+                    Logout
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Cart -->
+        <span class="text-xl cursor-pointer hover:text-yellow-400 transition">
+            🛒
+        </span>
+
+    </div>
+
+</nav>

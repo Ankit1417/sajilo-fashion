@@ -1,0 +1,36 @@
+<div class="bg-white rounded-lg shadow-md hover:shadow-xl transition overflow-hidden cursor-pointer">
+
+  <!-- Product Image -->
+  <img
+    [src]="product.image"
+    alt="product"
+    class="w-full h-64 object-cover"
+  />
+
+  <!-- Product Info -->
+  <div class="p-4">
+
+    <h3 class="text-lg font-semibold truncate">
+      {{ product.name }}
+    </h3>
+
+    <p class="text-sm text-gray-500">
+      {{ product.brand }}
+    </p>
+
+    <div class="flex items-center justify-between mt-3">
+
+      <span class="text-lg font-bold text-yellow-600">
+        Rs. {{ product.price }}
+      </span>
+
+      <button
+        class="bg-black text-white px-3 py-1 rounded hover:bg-gray-800 transition">
+        Add to Cart
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

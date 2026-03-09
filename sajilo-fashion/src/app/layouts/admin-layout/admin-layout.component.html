@@ -1,0 +1,45 @@
+<div class="flex min-h-screen">
+
+  <!-- Sidebar -->
+  <div class="w-64 bg-gray-900 text-white p-6">
+
+    <h2 class="text-xl font-bold mb-6">
+      Sajilo Control Center
+    </h2>
+
+    <ul class="space-y-4">
+
+      <li>
+        <a routerLink="/control-center" class="hover:text-yellow-400">
+          Dashboard
+        </a>
+      </li>
+
+      <li>
+        <a routerLink="/control-center/sellers" class="hover:text-yellow-400">
+          Seller Applications
+        </a>
+      </li>
+
+      <li>
+        <a routerLink="/control-center/products" class="hover:text-yellow-400">
+          Products
+        </a>
+      </li>
+
+      <li>
+        <a routerLink="/control-center/users" class="hover:text-yellow-400">
+          Users
+        </a>
+      </li>
+
+    </ul>
+
+  </div>
+
+  <!-- Main -->
+  <div class="flex-1 p-6 bg-gray-50">
+    <router-outlet></router-outlet>
+  </div>
+
+</div>
