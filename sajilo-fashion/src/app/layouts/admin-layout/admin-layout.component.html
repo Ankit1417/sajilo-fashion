@@ -3,7 +3,7 @@
   <!-- Sidebar -->
   <div class="w-64 bg-gray-900 text-white p-6">
 
-    <h2 class="text-xl font-bold mb-6">
+    <h2 class="text-xl font-bold mb-6 cursor-pointer" routerLink="/">
       Sajilo Control Center
     </h2>
 
@@ -16,8 +16,16 @@
       </li>
 
       <li>
-        <a routerLink="/control-center/sellers" class="hover:text-yellow-400">
-          Seller Applications
+        <a routerLink="/control-center/sellers" class="flex justify-between items-center hover:text-yellow-400">
+
+          <span>Seller Applications</span>
+
+          <span *ngIf="pendingApplications > 0" class="bg-red-500 text-white text-xs px-2 py-1 rounded">
+
+            {{pendingApplications}}
+
+          </span>
+
         </a>
       </li>
 

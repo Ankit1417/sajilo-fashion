@@ -6,7 +6,7 @@ import { CategoryComponent } from './pages/category/category.component';
 import { LoginComponent } from './pages/login/login.component';
 import { CartComponent } from './pages/cart/cart.component';
 import { SellerApplyComponent } from './pages/seller-apply/seller-apply.component';
-import { AdmindashboardComponent } from './pages/admin/admindashboard/admindashboard.component';
+import { AdminDashboardComponent } from './pages/admin/admindashboard/admindashboard.component';
 import { SellerApplicationsComponent } from './pages/admin/seller-applications/seller-applications.component';
 import { UserLayoutComponent } from './layouts/user-layout/user-layout.component';
 import { SellerLayoutComponent } from './layouts/seller-layout/seller-layout.component';
@@ -15,6 +15,8 @@ import { SellerdashboardComponent } from './pages/seller/sellerdashboard/sellerd
 import { AddproductComponent } from './pages/seller/addproduct/addproduct.component';
 import { ProductsListComponent } from './pages/seller/products-list/products-list.component';
 import { SignupComponent } from './pages/signup/signup.component';
+import { EditProductComponent } from './pages/seller/edit-product/edit-product.component';
+import { ProductDetailComponent } from './pages/product-detail/product-detail.component';
 
 const routes: Routes = [
   {
@@ -27,7 +29,11 @@ const routes: Routes = [
       { path: 'traditional', component: CategoryComponent },
       { path: 'signup', component: SignupComponent },
       { path: 'login', component: LoginComponent },
-      { path: 'become-seller', component: SellerApplyComponent}
+      { path: 'become-seller', component: SellerApplyComponent },
+      {
+        path: 'product/:id',
+        component: ProductDetailComponent,
+      },
     ],
   },
 
@@ -37,7 +43,8 @@ const routes: Routes = [
     children: [
       { path: 'dashboard', component: SellerdashboardComponent },
       { path: 'add-product', component: AddproductComponent },
-      { path: 'products', component: ProductsListComponent }
+      { path: 'products', component: ProductsListComponent },
+      { path: 'edit-product/:id', component: EditProductComponent },
     ],
   },
 
@@ -45,7 +52,7 @@ const routes: Routes = [
     path: 'control-center',
     component: AdminLayoutComponent,
     children: [
-      { path: '', component: AdmindashboardComponent },
+      { path: '', component: AdminDashboardComponent },
       { path: 'sellers', component: SellerApplicationsComponent },
     ],
   },

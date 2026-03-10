@@ -1,0 +1,88 @@
+<div class="max-w-6xl mx-auto p-6 grid md:grid-cols-2 gap-12 items-start">
+
+    <!-- LEFT SIDE : PRODUCT IMAGES -->
+    <div>
+
+        <!-- Main Image -->
+        <div class="bg-gray-100 rounded-xl shadow-sm flex items-center justify-center p-6 mb-5">
+
+            <img *ngIf="selectedImage" [src]="'http://localhost:5000/uploads/' + selectedImage"
+                class="max-h-[420px] w-auto object-contain">
+
+        </div>
+
+        <!-- Thumbnails -->
+        <div class="flex gap-3 flex-wrap">
+
+            <img *ngFor="let img of product?.images" (click)="changeImage(img)"
+                [src]="'http://localhost:5000/uploads/' + img" [ngClass]="{
+                    'border-black': selectedImage === img,
+                    'border-gray-300': selectedImage !== img
+                }" class="h-20 w-20 object-cover rounded-lg cursor-pointer border-2 hover:border-black transition">
+
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT SIDE : PRODUCT DETAILS -->
+    <div class="flex flex-col gap-4">
+
+        <!-- Product Name -->
+        <h2 class="text-3xl font-bold text-gray-800">
+            {{product?.name}}
+        </h2>
+
+        <!-- Price -->
+        <p class="text-2xl font-semibold text-black">
+            ₹ {{product?.price}}
+        </p>
+
+        <!-- Sizes -->
+        <div class="mt-2">
+
+            <p class="text-gray-700 mb-2 font-semibold">
+                Select Size
+            </p>
+
+            <div class="flex gap-3 flex-wrap">
+
+                <button *ngFor="let size of product?.sizes" (click)="selectSize(size)" [ngClass]="{'bg-black text-white border-black': selectedSize === size,
+                        'bg-white text-gray-700 border-gray-300 hover:border-black': selectedSize !== size
+                    }" class="px-4 py-2 rounded-lg border transition font-medium">
+
+                    {{size}}
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Stock -->
+        <p class="text-sm text-gray-500 mt-2">
+            Stock: {{product?.stock}}
+        </p>
+
+        <!-- Buttons -->
+        <div class="flex gap-4 mt-4">
+
+            <button (click)="addToCart()"
+                class="bg-yellow-400 hover:bg-yellow-500 text-black px-8 py-3 rounded-lg font-semibold transition shadow-sm">
+
+                Add to Cart
+
+            </button>
+
+            <button (click)="buyNow()"
+                class="bg-black hover:bg-gray-800 text-white px-8 py-3 rounded-lg font-semibold transition shadow-sm">
+
+                Buy Now
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>

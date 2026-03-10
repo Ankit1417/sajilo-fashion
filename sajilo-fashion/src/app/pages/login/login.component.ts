@@ -20,16 +20,16 @@ export class LoginComponent {
   login() {
     this.auth.login(this.user).subscribe((res: any) => {
       localStorage.setItem('token', res.token);
+      localStorage.setItem('role', res.role);
       localStorage.setItem('name', res.name);
+      localStorage.setItem('userId', res.userId);
 
       this.auth.setLogin(res.role);
 
       if (res.role === 'admin') {
         this.router.navigate(['/control-center']);
-      } else if (res.role === 'seller') {
-        this.router.navigate(['/seller/dashboard']);
       } else {
-        this.router.navigate(['/']);
+        this.router.navigate(['/']); // user and seller both go to home
       }
     });
   }

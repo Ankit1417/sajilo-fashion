@@ -1,1 +1,27 @@
-<p>admindashboard works!</p>
+<h2 class="text-2xl font-bold mb-6">
+Admin Dashboard
+</h2>
+
+<div class="grid grid-cols-3 gap-6">
+
+<div class="bg-white shadow p-6 rounded">
+<h3 class="text-gray-500">Total Users</h3>
+<p class="text-2xl font-bold">{{stats.totalUsers}}</p>
+</div>
+
+<div class="bg-white shadow p-6 rounded">
+<h3 class="text-gray-500">Total Sellers</h3>
+<p class="text-2xl font-bold">{{stats.totalSellers}}</p>
+</div>
+
+<div class="bg-white shadow p-6 rounded">
+<h3 class="text-gray-500">Total Products</h3>
+<p class="text-2xl font-bold">{{stats.totalProducts}}</p>
+</div>
+
+<div class="bg-white shadow p-6 rounded">
+<h3 class="text-gray-500">Pending Seller Requests</h3>
+<p class="text-2xl font-bold">{{stats.pendingSellers}}</p>
+</div>
+
+</div>

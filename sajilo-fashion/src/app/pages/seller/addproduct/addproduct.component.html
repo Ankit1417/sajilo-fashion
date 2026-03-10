@@ -1,1 +1,132 @@
-<p>addproduct works!</p>
+<div class="max-w-3xl mx-auto bg-white shadow-lg rounded-lg p-6">
+
+    <h2 class="text-2xl font-bold mb-6 text-gray-800">
+        Add New Product
+    </h2>
+
+    <form (ngSubmit)="addProduct()" class="space-y-4">
+
+        <!-- Product Name -->
+        <div>
+            <label class="block text-gray-600 mb-1">Product Name</label>
+            <input type="text" required [(ngModel)]="product.name" name="name"
+                placeholder="Example: Oversized Anime T-shirt"
+                class="w-full border rounded-md p-2 focus:ring-2 focus:ring-black">
+        </div>
+
+        <!-- Price -->
+        <div>
+            <label class="block text-gray-600 mb-1">Price (₹)</label>
+            <input type="number" required [(ngModel)]="product.price" name="price" placeholder="Enter product price"
+                class="w-full border rounded-md p-2 focus:ring-2 focus:ring-black">
+        </div>
+
+        <!-- Category -->
+        <div>
+            <label class="block text-gray-600 mb-1">Category</label>
+            <select [(ngModel)]="product.category" name="category" class="w-full border rounded-md p-2">
+
+                <option value="">Select Category</option>
+                <option value="Men">Men</option>
+                <option value="Women">Women</option>
+                <option value="Women">Unisex</option>
+
+            </select>
+        </div>
+
+        <!-- Style -->
+        <div>
+            <label class="block text-gray-600 mb-1">Style</label>
+            <select [(ngModel)]="product.style" name="style" class="w-full border rounded-md p-2">
+
+                <option value="">Select Style</option>
+                <option value="Casual">Casual</option>
+                <option value="Streetwear">Streetwear</option>
+                <option value="Oversized">Oversized</option>
+
+            </select>
+        </div>
+
+        <!-- Sizes -->
+        <div>
+            <label class="block text-gray-600 mb-2">Available Sizes</label>
+
+            <div class="flex gap-4">
+
+                <label class="flex items-center gap-1">
+                    <input type="checkbox" value="S" (change)="toggleSize($event)">
+                    S
+                </label>
+
+                <label class="flex items-center gap-1">
+                    <input type="checkbox" value="M" (change)="toggleSize($event)">
+                    M
+                </label>
+
+                <label class="flex items-center gap-1">
+                    <input type="checkbox" value="L" (change)="toggleSize($event)">
+                    L
+                </label>
+
+                <label class="flex items-center gap-1">
+                    <input type="checkbox" value="XL" (change)="toggleSize($event)">
+                    XL
+                </label>
+
+                <label class="flex items-center gap-1">
+                    <input type="checkbox" value="XXL" (change)="toggleSize($event)">
+                    XXL
+                </label>
+
+            </div>
+        </div>
+
+        <!-- Stock -->
+        <div>
+            <label class="block text-gray-600 mb-1">Stock Quantity</label>
+            <input type="number" [(ngModel)]="product.stock" name="stock" placeholder="Total available pieces"
+                class="w-full border rounded-md p-2">
+        </div>
+
+        <!-- Image Upload -->
+        <div>
+            <label class="block text-gray-600 mb-2">
+                Product Images (Maximum 6)
+            </label>
+            <p class="text-xs text-gray-400 mt-1">
+                JPG / PNG / WEBP only. Max 6 images.
+            </p>
+
+            <input type="file" accept="image/*" multiple (change)="onFileSelected($event)"
+                class="border p-2 w-full rounded-md">
+
+            <!-- Image Preview -->
+            <div class="grid grid-cols-3 gap-3 mt-4">
+
+                <div *ngFor="let img of imagePreviews" class="relative">
+
+                    <img [src]="img" class="h-24 w-full object-cover rounded border">
+
+                    <button type="button" (click)="removeImage(img)"
+                        class="absolute top-1 right-1 bg-red-500 text-white text-xs px-2 py-1 rounded">
+
+                        ✕
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="w-full bg-black text-white py-2 rounded-md hover:bg-gray-800 transition">
+
+            Add Product
+
+        </button>
+
+    </form>
+
+</div>

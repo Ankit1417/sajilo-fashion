@@ -1,36 +1,19 @@
 import { Injectable } from '@angular/core';
-import { Product } from '../models/product.model';
+import { HttpClient } from '@angular/common/http';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class ProductService {
+  API = 'http://localhost:5000/api/products';
 
-  getProducts(): Product[] {
+  constructor(private http: HttpClient) {}
 
-    return [
-      {
-        id: "1",
-        name: "Men's Premium Hoodie",
-        brand: "Urban Style",
-        price: 2500,
-        image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab",
-        category: "men",
-        sellerId: "seller1",
-        stock: 10
-      },
-      {
-        id: "2",
-        name: "Women's Summer Dress",
-        brand: "Fashion Hub",
-        price: 3200,
-        image: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d",
-        category: "women",
-        sellerId: "seller1",
-        stock: 5
-      }
-    ];
-
+  getAllProducts() {
+    return this.http.get(`${this.API}/all`);
   }
 
+  getProduct(id: string) {
+    return this.http.get(`http://localhost:5000/api/products/${id}`);
+  }
 }

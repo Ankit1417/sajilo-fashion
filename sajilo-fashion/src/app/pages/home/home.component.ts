@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 import { ProductService } from '../../services/product.service';
-import { Product } from '../../models/product.model';
 
 @Component({
   selector: 'app-home',
@@ -8,12 +7,19 @@ import { Product } from '../../models/product.model';
 })
 export class HomeComponent {
 
-  products: Product[] = [];
+  products:any[]=[];
 
-  constructor(private productService: ProductService) {}
+  constructor(private productService:ProductService){}
 
-  ngOnInit() {
-    this.products = this.productService.getProducts();
+  ngOnInit(){
+
+    this.productService.getAllProducts()
+    .subscribe((res:any)=>{
+
+      this.products = res;
+
+    });
+
   }
 
 }

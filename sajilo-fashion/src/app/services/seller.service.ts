@@ -1,32 +1,54 @@
 import { Injectable } from '@angular/core';
-import { SellerApplication } from '../models/seller-application.model';
+import { HttpClient } from '@angular/common/http';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class SellerService {
+  API = 'http://localhost:5000/api/seller';
 
-  applications: SellerApplication[] = [];
+  constructor(private http: HttpClient) {}
 
-  constructor() {
-    const saved = localStorage.getItem('sellerApplications');
-    if (saved) {
-      this.applications = JSON.parse(saved);
-    }
-  }
-
-  submitApplication(application: SellerApplication) {
-    application.status = 'pending';
-    this.applications.push(application);
-
-    localStorage.setItem(
-      'sellerApplications',
-      JSON.stringify(this.applications)
-    );
+  submitApplication(data: any) {
+    return this.http.post(`${this.API}/apply`, data);
   }
 
   getApplications() {
-    return this.applications;
+    return this.http.get(`${this.API}/applications`);
   }
 
+  approve(id: string) {
+    return this.http.put(`${this.API}/approve/${id}`, {});
+  }
+
+  reject(id: string) {
+    return this.http.put(`${this.API}/reject/${id}`, {});
+  }
+
+  deleteApplication(id: string) {
+    return this.http.delete(`${this.API}/delete/${id}`);
+  }
+
+  addProduct(data: any) {
+    return this.http.post('http://localhost:5000/api/products/add', data);
+  }
+
+  getMyProducts(id: string) {
+    return this.http.get(`http://localhost:5000/api/products/seller/${id}`);
+  }
+
+  deleteProduct(id: string) {
+    return this.http.delete(`http://localhost:5000/api/products/delete/${id}`);
+  }
+
+  updateProduct(id: string, data: any) {
+    return this.http.put(
+      `http://localhost:5000/api/products/update/${id}`,
+      data,
+    );
+  }
+
+  getProductById(id: string) {
+    return this.http.get(`${this.API}/product/${id}`);
+  }
 }
