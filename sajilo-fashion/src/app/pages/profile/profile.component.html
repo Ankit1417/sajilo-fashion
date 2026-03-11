@@ -1,0 +1,121 @@
+<div class="max-w-4xl mx-auto p-6 space-y-8">
+
+    <!-- Page Title -->
+    <h2 class="text-3xl font-bold">
+        My Profile
+    </h2>
+
+    <!-- ================= Basic Information ================= -->
+
+    <div class="bg-white shadow rounded p-6">
+
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-xl font-semibold">
+                Basic Information
+            </h3>
+
+            <button class="bg-black text-white px-4 py-2 rounded hover:bg-gray-800">
+                Edit Profile
+            </button>
+        </div>
+
+        <div class="space-y-2 text-gray-700">
+
+            <p>
+                <strong>Name:</strong> {{user?.name}}
+            </p>
+
+            <p>
+                <strong>Email:</strong> {{user?.email}}
+            </p>
+
+            <p>
+                <strong>Phone:</strong> {{user?.phone || 'Not added'}}
+            </p>
+
+            <p>
+                <strong>Member Since:</strong> {{user?.createdAt | date:'longDate'}}
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- ================= Saved Addresses ================= -->
+
+    <div class="bg-white shadow rounded p-6">
+
+        <div class="flex justify-between items-center mb-4">
+
+            <h3 class="text-xl font-semibold">
+                Saved Addresses
+            </h3>
+
+            <button class="bg-black text-white px-4 py-2 rounded hover:bg-gray-800">
+                + Add Address
+            </button>
+
+        </div>
+
+        <!-- Address List -->
+
+        <div *ngIf="user?.addresses?.length; else noAddress">
+
+            <div *ngFor="let address of user.addresses"
+                 class="border rounded p-4 mb-3">
+
+                <p class="font-semibold">
+                    {{address.name}}
+                </p>
+
+                <p class="text-gray-600">
+                    {{address.street}}, {{address.city}}, {{address.state}}
+                </p>
+
+                <p class="text-gray-600">
+                    {{address.pincode}}, {{address.country}}
+                </p>
+
+                <div class="mt-2 space-x-3">
+
+                    <button class="text-blue-600 hover:underline">
+                        Edit
+                    </button>
+
+                    <button class="text-red-600 hover:underline">
+                        Delete
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- No Address -->
+
+        <ng-template #noAddress>
+
+            <p class="text-gray-500">
+                No saved addresses yet.
+            </p>
+
+        </ng-template>
+
+    </div>
+
+    <!-- ================= Security ================= -->
+
+    <div class="bg-white shadow rounded p-6">
+
+        <h3 class="text-xl font-semibold mb-4">
+            Security
+        </h3>
+
+        <button class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600">
+            Change Password
+        </button>
+
+    </div>
+
+</div>

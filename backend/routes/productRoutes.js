@@ -13,12 +13,28 @@ router.delete("/delete/:id", productController.deleteProduct);
 
 router.delete("/delete/:id", productController.deleteProduct);
 
-router.put("/update/:id", upload.array("images", 6), productController.updateProduct);
+router.put(
+  "/update/:id",
+  upload.array("images", 6),
+  productController.updateProduct,
+);
 
 router.get("/product/:id", productController.getProductById);
+
+router.get("/men", productController.getMenProducts);
+
+router.get("/women", productController.getWomenProducts);
+
+router.get("/traditional", productController.getTraditionalProducts);
+
+router.get("/new-arrivals", productController.getNewArrivals);
+
+router.get("/seller-stats/:sellerId", productController.getSellerStats);
 
 router.get("/all", productController.getAllProducts);
 
 router.get("/:id", productController.getProductById);
+
+router.get('/search/:query', productController.searchProducts);
 
 module.exports = router;

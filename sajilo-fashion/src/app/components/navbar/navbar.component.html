@@ -17,8 +17,30 @@
     <div class="flex items-center gap-4">
 
         <!-- Search -->
-        <input type="text" placeholder="Search fashion..."
-            class="hidden md:block px-3 py-2 rounded-md text-black outline-none" />
+        <div class="hidden md:flex items-center bg-white rounded-md overflow-hidden">
+
+            <input type="text" [(ngModel)]="searchText" (input)="getSuggestions()" (keyup.enter)="searchProducts()"
+                placeholder="Search fashion..." class="px-3 py-2 text-black outline-none w-56" />
+            <div *ngIf="suggestions.length > 0" class="absolute bg-white text-black w-full shadow rounded mt-1 z-50">
+
+                <div *ngFor="let item of suggestions" (click)="selectSuggestion(item)"
+                    class="flex items-center gap-2 px-3 py-2 hover:bg-gray-100 cursor-pointer">
+
+                    <img [src]="item.images[0]" class="w-8 h-8 object-cover rounded">
+
+                    <span>{{item.name}}</span>
+
+                </div>
+
+            </div>
+
+            <button (click)="searchProducts()" class="bg-yellow-500 px-4 py-2 text-black">
+
+                🔍
+
+            </button>
+
+        </div>
 
         <!-- Become Seller -->
         <!-- Normal User -->
@@ -50,8 +72,15 @@
             </div>
 
             <div *ngIf="showProfileMenu" class="absolute right-0 mt-2 w-48 bg-white text-black rounded shadow">
+                <a routerLink="/profile" (click)="showProfileMenu=false"
+                    class="block px-4 py-2 hover:bg-gray-100 cursor-pointer">
+                    Profile
+                </a>
 
-                <a class="block px-4 py-2 hover:bg-gray-100 cursor-pointer">Orders</a>
+                <a routerLink="/my-orders" (click)="showProfileMenu=false"
+                    class="block px-4 py-2 hover:bg-gray-100 cursor-pointer">
+                    Orders
+                </a>
                 <a class="block px-4 py-2 hover:bg-gray-100 cursor-pointer">Wishlist</a>
                 <a class="block px-4 py-2 hover:bg-gray-100 cursor-pointer">Notifications</a>
 
@@ -67,7 +96,10 @@
 
         <!-- Cart -->
         <span class="text-xl cursor-pointer hover:text-yellow-400 transition">
-            🛒
+            <a routerLink="/cart">
+                🛒 Cart
+            </a>
+
         </span>
 
     </div>

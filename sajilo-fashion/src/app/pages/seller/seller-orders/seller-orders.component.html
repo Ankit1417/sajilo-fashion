@@ -1,0 +1,106 @@
+<div class="max-w-6xl mx-auto p-6">
+
+    <h2 class="text-2xl font-bold mb-6">
+        Seller Orders
+    </h2>
+
+    <!-- Filter Tabs -->
+
+    <div class="flex gap-3 mb-6">
+
+        <button class="px-4 py-2 border rounded" (click)="applyFilter('All')">
+            All
+        </button>
+
+        <button class="px-4 py-2 border rounded bg-yellow-100" (click)="applyFilter('Pending')">
+            Pending
+        </button>
+
+        <button class="px-4 py-2 border rounded bg-blue-100" (click)="applyFilter('Confirmed')">
+            Confirmed
+        </button>
+
+        <button class="px-4 py-2 border rounded bg-purple-100" (click)="applyFilter('Shipped')">
+            Shipped
+        </button>
+
+        <button class="px-4 py-2 border rounded bg-green-100" (click)="applyFilter('Delivered')">
+            Delivered
+        </button>
+
+    </div>
+
+    <!-- Orders List -->
+
+    <div *ngFor="let order of filteredOrders" class="border rounded-lg p-4 mb-6 bg-white shadow">
+
+        <div class="flex justify-between mb-3">
+
+            <div class="bg-gray-50 p-4 rounded mb-4">
+
+                <h4 class="font-semibold mb-2">
+                    Shipping Details
+                </h4>
+
+                <p>
+                    <strong>Name:</strong> {{order.address.name}}
+                </p>
+
+                <p>
+                    <strong>Phone:</strong> {{order.address.phone}}
+                </p>
+
+                <p>
+                    <strong>Address:</strong>
+                    {{order.address.street}},
+                    {{order.address.city}},
+                    {{order.address.state}},
+                    {{order.address.pincode}}
+                </p>
+
+            </div>
+
+            <div>
+                Status: {{order.status}}
+            </div>
+
+        </div>
+
+        <div *ngFor="let item of order.items" class="flex items-center gap-4 border-t pt-4">
+
+            <img [src]="'http://localhost:5000/uploads/'+item.productId.images[0]"
+                class="w-20 h-20 object-cover rounded" />
+
+            <div class="flex-1">
+
+                <h3 class="font-semibold">
+                    {{item.productId.name}}
+                </h3>
+
+                <p>Qty: {{item.quantity}}</p>
+
+                <p>Size: {{item.size}}</p>
+
+            </div>
+
+        </div>
+
+        <div class="flex gap-3 mt-4">
+
+            <button class="bg-yellow-500 text-white px-3 py-2 rounded" (click)="updateStatus(order._id,'Confirmed')">
+                Confirm
+            </button>
+
+            <button class="bg-blue-500 text-white px-3 py-2 rounded" (click)="updateStatus(order._id,'Shipped')">
+                Ship
+            </button>
+
+            <button class="bg-green-600 text-white px-3 py-2 rounded" (click)="updateStatus(order._id,'Delivered')">
+                Deliver
+            </button>
+
+        </div>
+
+    </div>
+
+</div>

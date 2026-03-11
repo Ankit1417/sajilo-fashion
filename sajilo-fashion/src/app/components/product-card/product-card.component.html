@@ -1,36 +1,19 @@
-<div class="bg-white rounded-lg shadow-md hover:shadow-xl transition overflow-hidden cursor-pointer">
+<div [routerLink]="['/product', product._id]"
+  class="bg-white shadow rounded p-4 cursor-pointer hover:shadow-lg transition">
 
-  <!-- Product Image -->
-  <img
-    [src]="product.image"
-    alt="product"
-    class="w-full h-64 object-cover"
-  />
+  <img *ngIf="product.images?.length" [src]="'http://localhost:5000/uploads/' + product.images[0]"
+    class="h-48 w-full object-cover rounded mb-3">
 
-  <!-- Product Info -->
-  <div class="p-4">
+  <h3 class="font-semibold">
+    {{product.name}}
+  </h3>
 
-    <h3 class="text-lg font-semibold truncate">
-      {{ product.name }}
-    </h3>
+  <p class="text-gray-600">
+    ₹ {{product.price}}
+  </p>
 
-    <p class="text-sm text-gray-500">
-      {{ product.brand }}
-    </p>
-
-    <div class="flex items-center justify-between mt-3">
-
-      <span class="text-lg font-bold text-yellow-600">
-        Rs. {{ product.price }}
-      </span>
-
-      <button
-        class="bg-black text-white px-3 py-1 rounded hover:bg-gray-800 transition">
-        Add to Cart
-      </button>
-
-    </div>
-
-  </div>
+  <button class="mt-2 bg-black text-white px-3 py-1 rounded">
+    View Product
+  </button>
 
 </div>

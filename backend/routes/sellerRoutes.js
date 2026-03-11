@@ -13,4 +13,6 @@ router.put("/reject/:id", sellerController.rejectSeller);
 
 router.delete("/delete/:id", sellerController.deleteApplication);
 
+router.get("/stats/:sellerId", sellerController.getSellerStats);
+
 module.exports = router;

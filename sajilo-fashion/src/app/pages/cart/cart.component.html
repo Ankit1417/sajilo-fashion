@@ -1,1 +1,84 @@
-<p>cart works!</p>
+<div class="max-w-6xl mx-auto p-6">
+
+    <h2 class="text-2xl font-bold mb-6">
+        My Cart
+    </h2>
+
+    <div class="grid grid-cols-3 gap-8">
+
+        <!-- Cart Items -->
+
+        <div class="col-span-2">
+
+            <div *ngFor="let item of cartItems" class="flex items-center gap-6 border-b py-4">
+
+                <img [src]="'http://localhost:5000/uploads/'+item.productId.images[0]" class="h-24 w-24 object-cover">
+
+                <div class="flex-1">
+
+                    <h3 class="font-semibold">
+                        {{item.productId.name}}
+                    </h3>
+
+                    <p>₹ {{item.productId.price}}</p>
+
+                    <p>Size: {{item.size}}</p>
+
+                    <div class="flex items-center gap-3 mt-2">
+
+                        <button class="px-2 bg-gray-200" (click)="updateQuantity(item,-1)">
+                            -
+                        </button>
+
+                        <span>{{item.quantity}}</span>
+
+                        <button class="px-2 bg-gray-200" (click)="updateQuantity(item,1)">
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <button class="text-red-500" (click)="removeItem(item._id)">
+                    Remove
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Cart Summary -->
+
+        <div class="border p-6 rounded shadow h-fit">
+
+            <h3 class="text-lg font-semibold mb-4">
+                Order Summary
+            </h3>
+
+            <div class="flex justify-between mb-2">
+                <span>Subtotal</span>
+                <span>₹ {{subtotal}}</span>
+            </div>
+
+            <div class="flex justify-between mb-2">
+                <span>Delivery</span>
+                <span class="text-green-600">Free</span>
+            </div>
+
+            <hr class="my-3">
+
+            <div class="flex justify-between font-bold text-lg">
+                <span>Total</span>
+                <span>₹ {{subtotal}}</span>
+            </div>
+
+            <button class="w-full bg-black text-white py-3 mt-4 rounded" (click)="goToCheckout()">
+                Proceed to Checkout
+            </button>
+
+        </div>
+
+    </div>
+
+</div>

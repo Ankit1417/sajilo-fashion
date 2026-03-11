@@ -1,0 +1,37 @@
+<div class="max-w-3xl mx-auto p-6">
+
+    <h2 class="text-2xl font-bold mb-6">
+        Checkout
+    </h2>
+
+    <input placeholder="Name" [(ngModel)]="address.name" class="border p-2 w-full mb-3">
+
+    <input placeholder="Phone" [(ngModel)]="address.phone" class="border p-2 w-full mb-3">
+
+    <input placeholder="Street" [(ngModel)]="address.street" class="border p-2 w-full mb-3">
+
+    <input placeholder="City" [(ngModel)]="address.city" class="border p-2 w-full mb-3">
+
+    <input placeholder="State" [(ngModel)]="address.state" class="border p-2 w-full mb-3">
+
+    <input placeholder="Pincode" [(ngModel)]="address.pincode" class="border p-2 w-full mb-4">
+
+    <select [(ngModel)]="paymentMethod" class="border p-2 w-full mb-4">
+
+        <option value="COD">
+            Cash on Delivery
+        </option>
+
+        <option value="Online">
+            Online Payment
+        </option>
+
+    </select>
+
+    <button class="bg-black text-white px-6 py-3" (click)="placeOrder()">
+
+        Place Order
+
+    </button>
+
+</div>

@@ -51,4 +51,16 @@ export class SellerService {
   getProductById(id: string) {
     return this.http.get(`${this.API}/product/${id}`);
   }
+
+  // getSellerStats(id: string) {
+  //   return this.http.get(
+  //     `http://localhost:5000/api/products/seller-stats/${id}`,
+  //   );
+  // }
+
+   getSellerStats(sellerId: string) {
+    return this.http.get(
+      `http://localhost:5000/api/seller/stats/${sellerId}`
+    );
+  }
 }

@@ -3,6 +3,8 @@ const cors = require("cors");
 const sellerRoutes = require("./routes/sellerRoutes");
 const adminRoutes = require("./routes/adminRoutes");
 const productRoutes = require("./routes/productRoutes");
+const cartRoutes = require("./routes/cartRoutes");
+const orderRoutes = require("./routes/orderRoutes");
 
 require("dotenv").config();
 
@@ -16,8 +18,10 @@ app.use(cors());
 app.use(express.json());
 app.use("/api/seller", sellerRoutes);
 app.use("/api/admin", adminRoutes);
-app.use("/api/products",productRoutes);
+app.use("/api/products", productRoutes);
 app.use("/uploads", express.static("uploads"));
+app.use("/api/cart", cartRoutes);
+app.use("/api/orders", orderRoutes);
 
 connectDB();
 

@@ -5,9 +5,9 @@ const productSchema = new mongoose.Schema({
 
   price: Number,
 
-  category: String,
+  category: String, // Men Women Unisex
 
-  style: String,
+  style: String, // Traditional Casual Streetwear
 
   sizes: [String],
 

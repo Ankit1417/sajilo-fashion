@@ -8,7 +8,7 @@
 
     <ul class="space-y-4">
       <li>
-        <a routerLink="/seller-dashboard" class="hover:text-yellow-400">
+        <a routerLink="/seller/dashboard" class="hover:text-yellow-400">
           Dashboard
         </a>
       </li>
@@ -23,6 +23,16 @@
         <a routerLink="/seller/products" class="hover:text-yellow-400">
           My Products
         </a>
+      </li>
+
+      <li class="flex items-center justify-between">
+        <a routerLink="/seller/orders" class="hover:text-yellow-400">
+          Orders
+        </a>
+
+        <span *ngIf="orderCount > 0" class="bg-yellow-500 text-black text-xs px-2 py-1 rounded-full">
+          {{orderCount}}
+        </span>
       </li>
 
     </ul>

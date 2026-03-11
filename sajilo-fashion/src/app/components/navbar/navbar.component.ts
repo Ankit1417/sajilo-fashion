@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
+import { ProductService } from '../../services/product.service';
 
 @Component({
   selector: 'app-navbar',
@@ -21,9 +22,14 @@ export class NavbarComponent implements OnInit {
 
   showProfileMenu = false;
 
+  // ⭐ SEARCH VARIABLES
+  searchText: string = '';
+  suggestions: any[] = [];
+
   constructor(
     private router: Router,
     private auth: AuthService,
+    private productService: ProductService,
   ) {}
 
   ngOnInit(): void {
@@ -37,6 +43,40 @@ export class NavbarComponent implements OnInit {
         this.userName = '';
       }
     });
+  }
+
+  // ⭐ SEARCH FUNCTION
+  onSearch() {
+    if (this.searchText.trim().length < 2) {
+      this.suggestions = [];
+      return;
+    }
+
+    this.productService
+      .searchProducts(this.searchText)
+      .subscribe((res: any) => {
+        this.suggestions = res;
+      });
+  }
+
+  // searchText: string = '';
+
+  searchProducts() {
+    if (!this.searchText.trim()) {
+      return;
+    }
+
+    this.router.navigate(['/search'], {
+      queryParams: { q: this.searchText },
+    });
+  }
+
+  // ⭐ CLICK SUGGESTION
+  selectSuggestion(product: any) {
+    this.searchText = product.name;
+    this.suggestions = [];
+
+    this.router.navigate(['/product', product._id]);
   }
 
   isSeller(): boolean {
@@ -64,5 +104,18 @@ export class NavbarComponent implements OnInit {
   logout() {
     this.auth.logout();
     this.router.navigate(['/']);
+  }
+
+  getSuggestions() {
+    if (this.searchText.length < 2) {
+      this.suggestions = [];
+      return;
+    }
+
+    this.productService
+      .searchProducts(this.searchText)
+      .subscribe((res: any) => {
+        this.suggestions = res;
+      });
   }
 }

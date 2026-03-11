@@ -85,7 +85,7 @@ export class AddproductComponent {
       alert('Please fill required fields');
       return;
     }
-
+    console.log(this.product);
     formData.append('sellerId', sellerId!);
 
     formData.append('name', this.product.name);

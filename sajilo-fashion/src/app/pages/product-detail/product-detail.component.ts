@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ProductService } from '../../services/product.service';
+import { CartService } from 'src/app/services/cart.service';
 
 @Component({
   selector: 'app-product-detail',
@@ -12,6 +13,7 @@ export class ProductDetailComponent {
   constructor(
     private route: ActivatedRoute,
     private productService: ProductService,
+    private cartService: CartService,
     private router: Router,
   ) {}
 
@@ -57,7 +59,7 @@ export class ProductDetailComponent {
 
   addToCart() {
     if (!this.selectedSize) {
-      alert('Please select a size');
+      alert('Please select size');
       return;
     }
 
@@ -68,6 +70,17 @@ export class ProductDetailComponent {
       return;
     }
 
-    alert('Added to cart with size: ' + this.selectedSize);
+    const userId = localStorage.getItem('userId');
+
+    const data = {
+      userId: userId,
+      productId: this.product._id,
+      size: this.selectedSize,
+      quantity: 1,
+    };
+
+    this.cartService.addToCart(data).subscribe(() => {
+      alert('Added to cart');
+    });
   }
 }
